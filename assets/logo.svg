@@ -9,7 +9,7 @@
       <stop offset="1" stop-color="#3b82f6"/>
     </linearGradient>
   </defs>
-  <rect  fill="url(#bg)"/>
+  <rect width="512" height="512" rx="84" fill="url(#bg)"/>
   <!-- detalhes discretos de circuito -->
   <g stroke="#22d3ee" stroke-opacity="0.35" stroke-width="3" fill="none" stroke-linecap="round">
     <path d="M52 256H92"/><path d="M420 150H460"/><path d="M256 462V430"/>
