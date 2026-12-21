@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gustavo Bortolotti · Análise de Sistemas e Automação</title>
+<meta name="description" content="Estudante de Análise e Desenvolvimento de Sistemas com foco em automação de processos com Python. Projetos, habilidades e contato.">
+<meta property="og:title" content="Gustavo Bortolotti · Análise de Sistemas e Automação">
+<meta property="og:description" content="Automação de processos com Python, APIs e análise de sistemas. Veja meus projetos.">
+<meta property="og:image" content="https://silvaguh747-oss.github.io/assets/og.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0d1117">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --bg: #0d1117; --bg2: #161b22; --linha: #30363d; --texto: #e6edf3; --suave: #9da7b3;
+    --ciano: #22d3ee; --azul: #3b82f6; --grad: linear-gradient(135deg, var(--ciano), var(--azul));
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: Inter, "Segoe UI", system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--texto); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
+
+  /* topo */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,17,23,.82); backdrop-filter: blur(10px); border-bottom: 1px solid var(--linha); }
+  nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .marca { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+  .marca img { width: 34px; height: 34px; border-radius: 9px; }
+  nav ul { display: flex; gap: 26px; list-style: none; font-size: 15px; color: var(--suave); }
+  nav ul a:hover { color: var(--texto); }
+
+  /* hero */
+  .hero { position: relative; overflow: hidden; padding: 96px 0 80px; }
+  .hero::before { content: ""; position: absolute; inset: -40% -10% auto auto; width: 620px; height: 620px; background: radial-gradient(circle, rgba(34,211,238,.16), transparent 62%); pointer-events: none; }
+  .hero .wrap { display: grid; grid-template-columns: 1fr 260px; gap: 48px; align-items: center; }
+  .selo { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--ciano); border: 1px solid rgba(34,211,238,.35); background: rgba(34,211,238,.07); padding: 5px 12px; border-radius: 999px; margin-bottom: 22px; }
+  .selo i { width: 8px; height: 8px; border-radius: 50%; background: #3fb950; box-shadow: 0 0 0 3px rgba(63,185,80,.2); }
+  h1 { font-size: clamp(38px, 6vw, 60px); line-height: 1.08; letter-spacing: -1.5px; }
+  h1 span { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { font-size: 19px; color: var(--suave); margin: 20px 0 32px; max-width: 560px; }
+  .botoes { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border-radius: 10px; font-weight: 600; font-size: 15px; border: 1px solid var(--linha); transition: .2s; }
+  .btn.prim { background: var(--grad); border: 0; color: #04121a; }
+  .btn:hover { transform: translateY(-2px); }
+  .btn svg { width: 18px; height: 18px; }
+  .logo-hero { width: 260px; height: 260px; border-radius: 40px; box-shadow: 0 30px 80px rgba(34,211,238,.18), 0 0 0 1px var(--linha); }
+
+  /* seções */
+  section { padding: 72px 0; border-top: 1px solid var(--linha); }
+  .rotulo { font-size: 13px; font-weight: 600; letter-spacing: 2.5px; color: var(--ciano); text-transform: uppercase; }
+  h2 { font-size: clamp(28px, 4vw, 36px); letter-spacing: -.8px; margin: 8px 0 14px; }
+  .intro { color: var(--suave); max-width: 640px; margin-bottom: 36px; }
+
+  .tres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .area { background: var(--bg2); border: 1px solid var(--linha); border-radius: 16px; padding: 26px; }
+  .area .ico { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(34,211,238,.1); color: var(--ciano); margin-bottom: 16px; }
+  .area .ico svg { width: 22px; height: 22px; }
+  .area h3 { font-size: 18px; margin-bottom: 6px; }
+  .area p { color: var(--suave); font-size: 15px; }
+
+  .projetos { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+  .proj { position: relative; display: flex; flex-direction: column; background: var(--bg2); border: 1px solid var(--linha); border-radius: 16px; padding: 26px 26px 22px; transition: .2s; }
+  .proj::before { content: ""; position: absolute; left: -1px; top: 26px; bottom: 26px; width: 4px; border-radius: 4px; background: var(--grad); }
+  .proj:hover { border-color: rgba(34,211,238,.55); transform: translateY(-3px); }
+  .proj.destaque { grid-column: 1 / -1; }
+  .proj .tipo { font-size: 12px; font-weight: 600; letter-spacing: 2px; color: var(--ciano); text-transform: uppercase; }
+  .proj h3 { font-size: 22px; margin: 6px 0 8px; }
+  .proj p { color: var(--suave); font-size: 15px; flex: 1; }
+  .proj ul { margin: 12px 0 0 18px; color: var(--suave); font-size: 15px; }
+  .proj.destaque .cols { display: grid; grid-template-columns: 1.2fr 1fr; gap: 28px; }
+  .tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+  .tags span { font-size: 13px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--linha); background: var(--bg); }
+  .ver { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--ciano); }
+
+  .habilidades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; }
+  .hab { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 15px; }
+  .hab b { font-weight: 600; }
+  .hab small { color: var(--suave); }
+  .barra { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--linha); overflow: hidden; }
+  .barra i { display: block; height: 100%; background: var(--grad); border-radius: 6px; }
+  .nota { color: var(--suave); font-size: 14px; margin-top: 22px; }
+
+  .linha-tempo { border-left: 2px solid var(--linha); margin-left: 6px; }
+  .item { position: relative; padding: 0 0 26px 28px; }
+  .item::before { content: ""; position: absolute; left: -8px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--bg); border: 3px solid var(--ciano); }
+  .item small { color: var(--ciano); font-weight: 600; font-size: 13px; }
+  .item h3 { font-size: 18px; }
+  .item p { color: var(--suave); font-size: 15px; }
+
+  .contato { text-align: center; }
+  .contato .intro { margin: 0 auto 28px; }
+  .contato .botoes { justify-content: center; }
+  footer { border-top: 1px solid var(--linha); padding: 28px 0; color: var(--suave); font-size: 14px; text-align: center; }
+
+  @media (max-width: 820px) {
+    nav ul { display: none; }
+    .hero { padding: 56px 0 48px; }
+    .hero .wrap { grid-template-columns: 1fr; }
+    .logo-hero { width: 120px; height: 120px; border-radius: 26px; order: -1; }
+    .tres, .projetos, .habilidades, .proj.destaque .cols { grid-template-columns: 1fr; }
+    section { padding: 56px 0; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="marca" href="#"><img src="assets/logo.svg" alt="">Gustavo Bortolotti</a>
+    <ul>
+      <li><a href="#areas">O que faço</a></li>
+      <li><a href="#projetos">Projetos</a></li>
+      <li><a href="#habilidades">Habilidades</a></li>
+      <li><a href="#contato">Contato</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <div class="selo"><i></i>Aberto a estágio e vagas júnior</div>
+      <h1>Transformo tarefas repetitivas em <span>sistemas automáticos</span>.</h1>
+      <p class="lead">Sou o Gustavo, estudante de Análise e Desenvolvimento de Sistemas. Gosto de entender um processo, levantar os requisitos e construir a automação que resolve o problema, com Python, APIs e testes.</p>
+      <div class="botoes">
+        <a class="btn prim" href="#projetos">Ver projetos</a>
+        <a class="btn" href="https://github.com/silvaguh747-oss" target="_blank" rel="noopener">
+          <svg viewBox="0 0 16 16" fill="currentColor"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>
+          GitHub
+        </a>
+      </div>
+    </div>
+    <img class="logo-hero" src="assets/logo.svg" alt="Logotipo G de Gustavo com o símbolo de código">
+  </div>
+</header>
+
+<section id="areas">
+  <div class="wrap">
+    <div class="rotulo">O que eu faço</div>
+    <h2>Do problema ao sistema funcionando</h2>
+    <p class="intro">Meus projetos seguem o caminho de um sistema real: entender o processo, documentar, construir, testar e deixar rodando sozinho.</p>
+    <div class="tres">
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
+        <h3>Automação de processos</h3>
+        <p>Scripts e rotinas que leem planilhas, organizam arquivos, geram relatórios e enviam e-mails, sem ninguém precisar clicar.</p>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3V14M7 10v4a3 3 0 003 3h4"/></svg></div>
+        <h3>Análise de sistemas</h3>
+        <p>Requisitos funcionais e não funcionais, regras de negócio, casos de uso e diagramas UML (ER, estados, classes, sequência).</p>
+      </div>
+      <div class="area">
+        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></div>
+        <h3>Desenvolvimento</h3>
+        <p>APIs REST com Python e FastAPI, banco de dados com SQLAlchemy, testes automatizados, Docker e integração contínua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projetos">
+  <div class="wrap">
+    <div class="rotulo">Projetos</div>
+    <h2>O que eu já construí</h2>
+    <p class="intro">Todos com código aberto, documentação e testes automáticos rodando no GitHub a cada atualização.</p>
+    <div class="projetos">
+
+      <a class="proj destaque" href="https://github.com/silvaguh747-oss/sistema-de-chamados" target="_blank" rel="noopener">
+        <div class="tipo">Análise + Desenvolvimento + Automação</div>
+        <h3>Sistema de Chamados (Help Desk)</h3>
+        <div class="cols">
+          <p>API de suporte de TI que classifica a prioridade de cada pedido pelo texto, controla prazos de atendimento (SLA) e escalona sozinha o que atrasar. Inclui documentação completa de análise: requisitos, regras de negócio, casos de uso e diagramas UML.</p>
+          <ul>
+            <li>38 testes, 96% de cobertura</li>
+            <li>Máquina de estados e trilha de auditoria</li>
+            <li>Indicadores para o gestor</li>
+            <li>Docker e CI com GitHub Actions</li>
+          </ul>
+        </div>
+        <div class="tags"><span>Python</span><span>FastAPI</span><span>SQLAlchemy</span><span>UML</span><span>Docker</span><span>pytest</span></div>
+        <div class="ver">Ver no GitHub →</div>
+      </a>
+
+      <a class="proj" href="https://github.com/silvaguh747-oss/automacao-relatorios-de-vendas" target="_blank" rel="noopener">
+        <div class="tipo">Automação</div>
+        <h3>Relatórios de Vendas</h3>
+        <p>Junta planilhas CSV e Excel, valida os dados, separa linhas com erro e gera relatório em Excel com gráficos e em HTML, com envio opcional por e-mail.</p>
+        <div class="tags"><span>Python</span><span>Excel</span><span>SMTP</span><span>pytest</span></div>
+        <div class="ver">Ver no GitHub →</div>
+      </a>
+
+      <a class="proj" href="https://github.com/silvaguh747-oss/automacao-organizador-de-arquivos" target="_blank" rel="noopener">
+        <div class="tipo">Automação</div>
+        <h3>Organizador de Arquivos</h3>
+        <p>Organiza a pasta de Downloads por tipo de arquivo, com modo de simulação, log, opção de desfazer e execução por agendamento.</p>
+        <div class="tags"><span>Python</span><span>CLI</span><span>Agendamento</span><span>unittest</span></div>
+        <div class="ver">Ver no GitHub →</div>
+      </a>
+
+      <a class="proj" href="https://github.com/silvaguh747-oss/gerenciador-de-tarefas-c" target="_blank" rel="noopener">
+        <div class="tipo">Fundamentos</div>
+        <h3>Gerenciador de Tarefas em C</h3>
+        <p>Lista de tarefas pelo terminal com <code>struct</code> e gravação em arquivo para não perder os dados ao fechar.</p>
+        <div class="tags"><span>C</span><span>Arquivos</span></div>
+        <div class="ver">Ver no GitHub →</div>
+      </a>
+
+      <a class="proj" href="https://github.com/silvaguh747-oss/exercicios-c" target="_blank" rel="noopener">
+        <div class="tipo">Fundamentos</div>
+        <h3>Exercícios em C</h3>
+        <p>Programas curtos de lógica: médias, tabuada, vetores e decisões. A base de tudo.</p>
+        <div class="tags"><span>C</span><span>Lógica</span></div>
+        <div class="ver">Ver no GitHub →</div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section id="habilidades">
+  <div class="wrap">
+    <div class="rotulo">Habilidades</div>
+    <h2>Com o que eu trabalho</h2>
+    <p class="intro">Uma visão honesta de onde estou em cada tecnologia.</p>
+    <div class="habilidades">
+      <div class="hab"><b>Python (automação, scripts)</b><small>em evolução</small><div class="barra"><i style="width:55%"></i></div></div>
+      <div class="hab"><b>Análise de requisitos e UML</b><small>em evolução</small><div class="barra"><i style="width:50%"></i></div></div>
+      <div class="hab"><b>APIs REST (FastAPI)</b><small>iniciante</small><div class="barra"><i style="width:35%"></i></div></div>
+      <div class="hab"><b>Banco de dados e SQL</b><small>iniciante</small><div class="barra"><i style="width:35%"></i></div></div>
+      <div class="hab"><b>Git, GitHub e GitHub Actions</b><small>em evolução</small><div class="barra"><i style="width:50%"></i></div></div>
+      <div class="hab"><b>Testes automatizados (pytest)</b><small>iniciante</small><div class="barra"><i style="width:35%"></i></div></div>
+      <div class="hab"><b>Linguagem C</b><small>iniciante</small><div class="barra"><i style="width:35%"></i></div></div>
+      <div class="hab"><b>Docker</b><small>começando</small><div class="barra"><i style="width:20%"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="formacao">
+  <div class="wrap">
+    <div class="rotulo">Formação</div>
+    <h2>Trajetória</h2>
+    <div class="linha-tempo">
+      <div class="item">
+        <small>Em andamento</small>
+        <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
+        <p>Universidade Cruzeiro do Sul</p>
+      </div>
+      <div class="item">
+        <small>2026</small>
+        <h3>Portfólio de automação e sistemas</h3>
+        <p>Projetos práticos com Python, APIs, testes e documentação de análise, publicados no GitHub.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contato" class="contato">
+  <div class="wrap">
+    <div class="rotulo">Contato</div>
+    <h2>Vamos conversar?</h2>
+    <p class="intro">Estou procurando minha primeira oportunidade em tecnologia: estágio ou vaga júnior em automação, análise de sistemas ou desenvolvimento.</p>
+    <div class="botoes">
+      <a class="btn prim" href="https://github.com/silvaguh747-oss" target="_blank" rel="noopener">Meu GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2026 Gustavo Bortolotti · Feito com HTML e CSS, hospedado no GitHub Pages</footer>
+
+</body>
+</html>
