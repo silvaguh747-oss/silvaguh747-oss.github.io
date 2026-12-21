@@ -74,11 +74,9 @@
   .ver { margin-top: 16px; font-size: 14px; font-weight: 600; color: var(--ciano); }
 
   .habilidades { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px 40px; }
-  .hab { display: grid; grid-template-columns: 1fr auto; gap: 6px; font-size: 15px; }
+  .hab { display: flex; justify-content: space-between; gap: 12px; font-size: 15px; padding: 10px 0; border-bottom: 1px solid var(--linha); }
   .hab b { font-weight: 600; }
   .hab small { color: var(--suave); }
-  .barra { grid-column: 1 / -1; height: 6px; border-radius: 6px; background: var(--bg2); border: 1px solid var(--linha); overflow: hidden; }
-  .barra i { display: block; height: 100%; background: var(--grad); border-radius: 6px; }
   .nota { color: var(--suave); font-size: 14px; margin-top: 22px; }
 
   .linha-tempo { border-left: 2px solid var(--linha); margin-left: 6px; }
@@ -109,7 +107,7 @@
   <div class="wrap">
     <a class="marca" href="#"><img src="assets/logo.svg" alt="">Gustavo Bortolotti</a>
     <ul>
-      <li><a href="#areas">O que faço</a></li>
+      <li><a href="#areas">O que eu faço</a></li>
       <li><a href="#projetos">Projetos</a></li>
       <li><a href="#habilidades">Habilidades</a></li>
       <li><a href="#contato">Contato</a></li>
@@ -120,9 +118,9 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <div class="selo"><i></i>Aberto a novas oportunidades</div>
-      <h1>Transformo tarefas repetitivas em <span>sistemas automáticos</span>.</h1>
-      <p class="lead">Sou o Gustavo, de Análise e Desenvolvimento de Sistemas. Começo pelo problema: entendo o processo, levanto os requisitos e construo a automação que resolve, com Python, APIs e testes.</p>
+      <div class="selo"><i></i>Aberto a oportunidades</div>
+      <h1>Gosto de automatizar <span>tarefas repetitivas</span>.</h1>
+      <p class="lead">Sou o Gustavo. Meus projetos são automações em Python, uma API em FastAPI e um pouco de C. Antes de programar, gosto de entender o problema e escrever os requisitos.</p>
       <div class="botoes">
         <a class="btn prim" href="#projetos">Ver projetos</a>
         <a class="btn" href="https://github.com/silvaguh747-oss" target="_blank" rel="noopener">
@@ -138,13 +136,13 @@
 <section id="areas">
   <div class="wrap">
     <div class="rotulo">O que eu faço</div>
-    <h2>Do problema ao sistema funcionando</h2>
-    <p class="intro">Meus projetos seguem o caminho de um sistema real: entender o processo, documentar, construir, testar e deixar rodando sozinho.</p>
+    <h2>O que eu faço nos projetos</h2>
+    <p class="intro">Nem todo projeto tem tudo, mas o caminho costuma ser esse: entender o processo, escrever o que o sistema precisa fazer, programar e testar.</p>
     <div class="tres">
       <div class="area">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v3M12 18v3M4.2 7.5l2.6 1.5M17.2 15l2.6 1.5M4.2 16.5l2.6-1.5M17.2 9l2.6-1.5"/><circle cx="12" cy="12" r="4"/></svg></div>
         <h3>Automação de processos</h3>
-        <p>Scripts e rotinas que leem planilhas, organizam arquivos, geram relatórios e enviam e-mails, sem ninguém precisar clicar.</p>
+        <p>Scripts em Python que leem planilhas, organizam arquivos, geram relatórios e mandam e-mail. Dá para agendar e deixar rodando.</p>
       </div>
       <div class="area">
         <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/><path d="M10 6.5h4a3 3 0 013 3V14M7 10v4a3 3 0 003 3h4"/></svg></div>
@@ -164,11 +162,11 @@
   <div class="wrap">
     <div class="rotulo">Projetos</div>
     <h2>O que eu já construí</h2>
-    <p class="intro">Todos com código aberto, documentação e testes automáticos rodando no GitHub a cada atualização.</p>
+    <p class="intro">Fiz esses projetos com auxílio de IA, e o README de cada um explica isso. Os de Python têm testes automáticos rodando no GitHub a cada push.</p>
     <div class="projetos">
 
       <a class="proj destaque" href="https://github.com/silvaguh747-oss/sistema-de-chamados" target="_blank" rel="noopener">
-        <div class="tipo">Análise + Desenvolvimento + Automação</div>
+        <div class="tipo">Projeto principal</div>
         <h3>Sistema de Chamados (Help Desk)</h3>
         <div class="cols">
           <p>API de suporte de TI que classifica a prioridade de cada pedido pelo texto, controla prazos de atendimento (SLA) e escalona sozinha o que atrasar. Inclui documentação completa de análise: requisitos, regras de negócio, casos de uso e diagramas UML.</p>
@@ -210,7 +208,7 @@
       <a class="proj" href="https://github.com/silvaguh747-oss/exercicios-c" target="_blank" rel="noopener">
         <div class="tipo">Fundamentos</div>
         <h3>Exercícios em C</h3>
-        <p>Programas curtos de lógica: médias, tabuada, vetores e decisões. A base de tudo.</p>
+        <p>Programas curtos em C: média de notas, tabuada, maior valor de um vetor e par ou ímpar.</p>
         <div class="tags"><span>C</span><span>Lógica</span></div>
         <div class="ver">Ver no GitHub →</div>
       </a>
@@ -222,17 +220,17 @@
 <section id="habilidades">
   <div class="wrap">
     <div class="rotulo">Habilidades</div>
-    <h2>Com o que eu trabalho</h2>
-    <p class="intro">Tecnologias que usei de verdade nos projetos acima.</p>
+    <h2>O que eu uso</h2>
+    <p class="intro">Tudo isso aparece nos projetos acima. O nível é a minha avaliação honesta.</p>
     <div class="habilidades">
-      <div class="hab"><b>Python (automação, scripts)</b><small>em evolução</small><div class="barra"><i style="width:55%"></i></div></div>
-      <div class="hab"><b>Análise de requisitos e UML</b><small>em evolução</small><div class="barra"><i style="width:50%"></i></div></div>
-      <div class="hab"><b>APIs REST (FastAPI)</b><small>básico</small><div class="barra"><i style="width:35%"></i></div></div>
-      <div class="hab"><b>Banco de dados e SQL</b><small>básico</small><div class="barra"><i style="width:35%"></i></div></div>
-      <div class="hab"><b>Git, GitHub e GitHub Actions</b><small>em evolução</small><div class="barra"><i style="width:50%"></i></div></div>
-      <div class="hab"><b>Testes automatizados (pytest)</b><small>básico</small><div class="barra"><i style="width:35%"></i></div></div>
-      <div class="hab"><b>Linguagem C</b><small>básico</small><div class="barra"><i style="width:35%"></i></div></div>
-      <div class="hab"><b>Docker</b><small>básico</small><div class="barra"><i style="width:20%"></i></div></div>
+      <div class="hab"><b>Python (automação, scripts)</b><small>em evolução</small></div>
+      <div class="hab"><b>Análise de requisitos e UML</b><small>em evolução</small></div>
+      <div class="hab"><b>APIs REST (FastAPI)</b><small>básico</small></div>
+      <div class="hab"><b>Banco de dados e SQL</b><small>básico</small></div>
+      <div class="hab"><b>Git, GitHub e GitHub Actions</b><small>em evolução</small></div>
+      <div class="hab"><b>Testes automatizados (pytest)</b><small>básico</small></div>
+      <div class="hab"><b>Linguagem C</b><small>básico</small></div>
+      <div class="hab"><b>Docker</b><small>básico</small></div>
     </div>
   </div>
 </section>
@@ -240,17 +238,12 @@
 <section id="formacao">
   <div class="wrap">
     <div class="rotulo">Formação</div>
-    <h2>Trajetória</h2>
+    <h2>Graduação</h2>
     <div class="linha-tempo">
       <div class="item">
         <small>Em andamento</small>
         <h3>Tecnólogo em Análise e Desenvolvimento de Sistemas</h3>
         <p>Universidade Cruzeiro do Sul</p>
-      </div>
-      <div class="item">
-        <small>2026</small>
-        <h3>Portfólio de automação e sistemas</h3>
-        <p>Projetos práticos com Python, APIs, testes e documentação de análise, publicados no GitHub.</p>
       </div>
     </div>
   </div>
@@ -259,7 +252,7 @@
 <section id="contato" class="contato">
   <div class="wrap">
     <div class="rotulo">Contato</div>
-    <h2>Vamos conversar?</h2>
+    <h2>Contato</h2>
     <p class="intro">Estou aberto a oportunidades em automação de processos, análise de sistemas e desenvolvimento.</p>
     <div class="botoes">
       <a class="btn prim" href="https://github.com/silvaguh747-oss" target="_blank" rel="noopener">Meu GitHub</a>
